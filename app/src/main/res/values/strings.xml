@@ -70,4 +70,29 @@
     <string name="url_galeria">https://dog.ceo/api/breeds/image/random/6</string>
     <string name="error_galeria">No se pudieron cargar las fotos. Revisá tu conexión.</string>
     <string name="raza">Raza: %s</string>
+    <string name="titulo_login">Iniciar sesión</string>
+    <string name="subtitulo_login">Ingresá con tu cuenta para pedir turnos para tu mascota.</string>
+    <string name="hint_email">Email</string>
+    <string name="hint_password">Contraseña</string>
+    <string name="btn_ingresar">Ingresar</string>
+    <string name="btn_ir_registro">No tengo cuenta, registrarme</string>
+    <string name="error_email_vacio">Ingresá tu email</string>
+    <string name="error_password_corta">La contraseña tiene que tener al menos 6 caracteres</string>
+    <string name="toast_login_ok">Bienvenido/a</string>
+    <string name="toast_login_error">No se pudo iniciar sesión: revisá el email y la contraseña</string>
+
+    <string name="titulo_registro">Crear cuenta</string>
+    <string name="subtitulo_registro">Completá tus datos para registrarte en la veterinaria.</string>
+    <string name="hint_nombre">Tu nombre</string>
+    <string name="btn_registrarme">Registrarme</string>
+    <string name="btn_ir_login">Ya tengo cuenta, iniciar sesión</string>
+    <string name="error_nombre_vacio">Ingresá tu nombre</string>
+    <string name="toast_registro_ok">Cuenta creada</string>
+    <string name="toast_registro_error">No se pudo crear la cuenta</string>
+
+    <string name="saludo_usuario">Hola, %s</string>
+    <string name="saludo_cargando">Cargando tus datos...</string>
+    <string name="error_datos_usuario">No se pudieron traer tus datos</string>
+    <string name="btn_cerrar_sesion">Cerrar sesión</string>
+    <string name="toast_sesion_cerrada">Cerraste sesión</string>
 </resources>
