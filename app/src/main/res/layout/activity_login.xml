@@ -91,6 +91,14 @@
                 android:layout_marginTop="@dimen/spacing_medium"
                 android:text="@string/btn_ingresar" />
 
+            <ProgressBar
+                android:id="@+id/progreso_login"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center_horizontal"
+                android:layout_marginTop="@dimen/spacing_medium"
+                android:visibility="gone" />
+
             <Button
                 android:id="@+id/boton_ir_registro"
                 android:layout_width="match_parent"

@@ -8,6 +8,7 @@ import android.os.Bundle;
 import android.view.View;
 import android.widget.Button;
 import android.widget.EditText;
+import android.widget.ProgressBar;
 import android.widget.Toast;
 
 import com.google.android.gms.tasks.OnCompleteListener;
@@ -31,6 +32,8 @@ public class RegistroActivity extends AppCompatActivity {
     private EditText inputNombre;
     private EditText inputEmail;
     private EditText inputPassword;
+    private ProgressBar progreso;
+    private Button botonRegistrarme;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -43,7 +46,8 @@ public class RegistroActivity extends AppCompatActivity {
         inputNombre = findViewById(R.id.input_nombre_registro);
         inputEmail = findViewById(R.id.input_email_registro);
         inputPassword = findViewById(R.id.input_password_registro);
-        Button botonRegistrarme = findViewById(R.id.boton_registrarme);
+        botonRegistrarme = findViewById(R.id.boton_registrarme);
+        progreso = findViewById(R.id.progreso_registro);
         Button botonIrLogin = findViewById(R.id.boton_ir_login);
 
         botonRegistrarme.setOnClickListener(new View.OnClickListener() {
@@ -86,6 +90,7 @@ public class RegistroActivity extends AppCompatActivity {
     }
 
     private void registrarUsuario() {
+        mostrarCargando(true);
         String email = inputEmail.getText().toString().trim();
         String password = inputPassword.getText().toString().trim();
 
@@ -99,6 +104,7 @@ public class RegistroActivity extends AppCompatActivity {
                                 guardarUsuario(usuario);
                             }
                         } else {
+                            mostrarCargando(false);
                             mostrarMensaje(getString(R.string.toast_registro_error));
                         }
                     }
@@ -118,6 +124,7 @@ public class RegistroActivity extends AppCompatActivity {
                 .addOnSuccessListener(new OnSuccessListener<Void>() {
                     @Override
                     public void onSuccess(Void unused) {
+                        mostrarCargando(false);
                         mostrarMensaje(getString(R.string.toast_registro_ok));
                         irAlInicio();
                     }
@@ -125,6 +132,7 @@ public class RegistroActivity extends AppCompatActivity {
                 .addOnFailureListener(new OnFailureListener() {
                     @Override
                     public void onFailure(@NonNull Exception e) {
+                        mostrarCargando(false);
                         mostrarMensaje(getString(R.string.toast_registro_error));
                     }
                 });
@@ -134,6 +142,15 @@ public class RegistroActivity extends AppCompatActivity {
         Intent intent = new Intent(RegistroActivity.this, MainActivity.class);
         startActivity(intent);
         finish();
+    }
+
+    private void mostrarCargando(boolean cargando) {
+        if (cargando) {
+            progreso.setVisibility(View.VISIBLE);
+        } else {
+            progreso.setVisibility(View.GONE);
+        }
+        botonRegistrarme.setEnabled(!cargando);
     }
 
     private void mostrarMensaje(String mensaje) {

@@ -9,6 +9,7 @@ import android.view.View;
 import android.widget.Button;
 import android.widget.EditText;
 import android.widget.ImageView;
+import android.widget.ProgressBar;
 import android.widget.Toast;
 
 import com.bumptech.glide.Glide;
@@ -22,6 +23,8 @@ public class LoginActivity extends AppCompatActivity {
     private FirebaseAuth mAuth;
     private EditText inputEmail;
     private EditText inputPassword;
+    private ProgressBar progreso;
+    private Button botonIngresar;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -32,7 +35,8 @@ public class LoginActivity extends AppCompatActivity {
 
         inputEmail = findViewById(R.id.input_email_login);
         inputPassword = findViewById(R.id.input_password_login);
-        Button botonIngresar = findViewById(R.id.boton_ingresar);
+        botonIngresar = findViewById(R.id.boton_ingresar);
+        progreso = findViewById(R.id.progreso_login);
         Button botonIrRegistro = findViewById(R.id.boton_ir_registro);
 
         ImageView imagenLogin = findViewById(R.id.imagen_login);
@@ -75,6 +79,7 @@ public class LoginActivity extends AppCompatActivity {
     }
 
     private void iniciarSesion() {
+        mostrarCargando(true);
         String email = inputEmail.getText().toString().trim();
         String password = inputPassword.getText().toString().trim();
 
@@ -82,6 +87,7 @@ public class LoginActivity extends AppCompatActivity {
                 .addOnCompleteListener(this, new OnCompleteListener<AuthResult>() {
                     @Override
                     public void onComplete(@NonNull Task<AuthResult> task) {
+                        mostrarCargando(false);
                         if (task.isSuccessful()) {
                             mostrarMensaje(getString(R.string.toast_login_ok));
                             irAlInicio();
@@ -96,6 +102,15 @@ public class LoginActivity extends AppCompatActivity {
         Intent intent = new Intent(LoginActivity.this, MainActivity.class);
         startActivity(intent);
         finish();
+    }
+
+    private void mostrarCargando(boolean cargando) {
+        if (cargando) {
+            progreso.setVisibility(View.VISIBLE);
+        } else {
+            progreso.setVisibility(View.GONE);
+        }
+        botonIngresar.setEnabled(!cargando);
     }
 
     private void mostrarMensaje(String mensaje) {
