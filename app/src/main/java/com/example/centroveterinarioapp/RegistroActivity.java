@@ -1,0 +1,108 @@
+package com.example.centroveterinarioapp;
+
+import androidx.annotation.NonNull;
+import androidx.appcompat.app.AppCompatActivity;
+
+import android.content.Intent;
+import android.os.Bundle;
+import android.view.View;
+import android.widget.Button;
+import android.widget.EditText;
+import android.widget.Toast;
+
+import com.google.android.gms.tasks.OnCompleteListener;
+import com.google.android.gms.tasks.Task;
+import com.google.firebase.auth.AuthResult;
+import com.google.firebase.auth.FirebaseAuth;
+import com.google.firebase.auth.FirebaseUser;
+
+public class RegistroActivity extends AppCompatActivity {
+
+    private FirebaseAuth mAuth;
+    private EditText inputNombre;
+    private EditText inputEmail;
+    private EditText inputPassword;
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        setContentView(R.layout.activity_registro);
+
+        mAuth = FirebaseAuth.getInstance();
+
+        inputNombre = findViewById(R.id.input_nombre_registro);
+        inputEmail = findViewById(R.id.input_email_registro);
+        inputPassword = findViewById(R.id.input_password_registro);
+        Button botonRegistrarme = findViewById(R.id.boton_registrarme);
+        Button botonIrLogin = findViewById(R.id.boton_ir_login);
+
+        botonRegistrarme.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                if (validarEntrada()) {
+                    registrarUsuario();
+                }
+            }
+        });
+
+        botonIrLogin.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                Intent intent = new Intent(RegistroActivity.this, LoginActivity.class);
+                startActivity(intent);
+                finish();
+            }
+        });
+    }
+
+    private boolean validarEntrada() {
+        String nombre = inputNombre.getText().toString().trim();
+        String email = inputEmail.getText().toString().trim();
+        String password = inputPassword.getText().toString().trim();
+
+        if (nombre.isEmpty()) {
+            inputNombre.setError(getString(R.string.error_nombre_vacio));
+            return false;
+        }
+        if (email.isEmpty()) {
+            inputEmail.setError(getString(R.string.error_email_vacio));
+            return false;
+        }
+        if (password.length() < 6) {
+            inputPassword.setError(getString(R.string.error_password_corta));
+            return false;
+        }
+        return true;
+    }
+
+    private void registrarUsuario() {
+        String email = inputEmail.getText().toString().trim();
+        String password = inputPassword.getText().toString().trim();
+
+        mAuth.createUserWithEmailAndPassword(email, password)
+                .addOnCompleteListener(this, new OnCompleteListener<AuthResult>() {
+                    @Override
+                    public void onComplete(@NonNull Task<AuthResult> task) {
+                        if (task.isSuccessful()) {
+                            FirebaseUser usuario = mAuth.getCurrentUser();
+                            if (usuario != null) {
+                                mostrarMensaje(getString(R.string.toast_registro_ok));
+                                irAlInicio();
+                            }
+                        } else {
+                            mostrarMensaje(getString(R.string.toast_registro_error));
+                        }
+                    }
+                });
+    }
+
+    private void irAlInicio() {
+        Intent intent = new Intent(RegistroActivity.this, MainActivity.class);
+        startActivity(intent);
+        finish();
+    }
+
+    private void mostrarMensaje(String mensaje) {
+        Toast.makeText(this, mensaje, Toast.LENGTH_SHORT).show();
+    }
+}

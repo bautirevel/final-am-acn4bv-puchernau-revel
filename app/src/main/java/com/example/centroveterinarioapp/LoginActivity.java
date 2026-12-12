@@ -33,6 +33,7 @@ public class LoginActivity extends AppCompatActivity {
         inputEmail = findViewById(R.id.input_email_login);
         inputPassword = findViewById(R.id.input_password_login);
         Button botonIngresar = findViewById(R.id.boton_ingresar);
+        Button botonIrRegistro = findViewById(R.id.boton_ir_registro);
 
         ImageView imagenLogin = findViewById(R.id.imagen_login);
         Glide.with(this)
@@ -45,6 +46,15 @@ public class LoginActivity extends AppCompatActivity {
                 if (validarEntrada()) {
                     iniciarSesion();
                 }
+            }
+        });
+
+        botonIrRegistro.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                Intent intent = new Intent(LoginActivity.this, RegistroActivity.class);
+                startActivity(intent);
+                finish();
             }
         });
     }
