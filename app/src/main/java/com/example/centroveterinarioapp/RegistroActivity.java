@@ -11,14 +11,23 @@ import android.widget.EditText;
 import android.widget.Toast;
 
 import com.google.android.gms.tasks.OnCompleteListener;
+import com.google.android.gms.tasks.OnFailureListener;
+import com.google.android.gms.tasks.OnSuccessListener;
 import com.google.android.gms.tasks.Task;
 import com.google.firebase.auth.AuthResult;
 import com.google.firebase.auth.FirebaseAuth;
 import com.google.firebase.auth.FirebaseUser;
+import com.google.firebase.firestore.FirebaseFirestore;
+
+import java.util.HashMap;
+import java.util.Map;
 
 public class RegistroActivity extends AppCompatActivity {
 
+    public static final String COLECCION_USUARIOS = "usuarios";
+
     private FirebaseAuth mAuth;
+    private FirebaseFirestore db;
     private EditText inputNombre;
     private EditText inputEmail;
     private EditText inputPassword;
@@ -29,6 +38,7 @@ public class RegistroActivity extends AppCompatActivity {
         setContentView(R.layout.activity_registro);
 
         mAuth = FirebaseAuth.getInstance();
+        db = FirebaseFirestore.getInstance();
 
         inputNombre = findViewById(R.id.input_nombre_registro);
         inputEmail = findViewById(R.id.input_email_registro);
@@ -86,12 +96,36 @@ public class RegistroActivity extends AppCompatActivity {
                         if (task.isSuccessful()) {
                             FirebaseUser usuario = mAuth.getCurrentUser();
                             if (usuario != null) {
-                                mostrarMensaje(getString(R.string.toast_registro_ok));
-                                irAlInicio();
+                                guardarUsuario(usuario);
                             }
                         } else {
                             mostrarMensaje(getString(R.string.toast_registro_error));
                         }
+                    }
+                });
+    }
+
+    private void guardarUsuario(FirebaseUser usuario) {
+        String nombre = inputNombre.getText().toString().trim();
+
+        Map<String, Object> datos = new HashMap<>();
+        datos.put("nombre", nombre);
+        datos.put("email", usuario.getEmail());
+
+        db.collection(COLECCION_USUARIOS)
+                .document(usuario.getUid())
+                .set(datos)
+                .addOnSuccessListener(new OnSuccessListener<Void>() {
+                    @Override
+                    public void onSuccess(Void unused) {
+                        mostrarMensaje(getString(R.string.toast_registro_ok));
+                        irAlInicio();
+                    }
+                })
+                .addOnFailureListener(new OnFailureListener() {
+                    @Override
+                    public void onFailure(@NonNull Exception e) {
+                        mostrarMensaje(getString(R.string.toast_registro_error));
                     }
                 });
     }
